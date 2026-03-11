@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+
 @Service
 @AllArgsConstructor
 public class TaskServiceImpl implements TaskService {
@@ -25,7 +27,50 @@ public class TaskServiceImpl implements TaskService {
     @Override
     public List<TaskDTO> getAllTasks() {
         return taskList.stream()
+                .filter(Task::isActive)
                 .map(taskMapper::toTaskDTO)
                 .toList();
     }
+
+    @Override
+    public TaskDTO findTaskById(Long taskId) {
+        return taskList.stream()
+                .filter(task -> task.getId() == taskId)
+                .findFirst()
+                .map(taskMapper::toTaskDTO)
+                .orElse(null);
+    }
+
+    @Override
+    public TaskDTO updateTaskById(TaskDTO updatedTaskDTO, Long taskId) {
+        Task foundTask =  taskList.stream()
+                .filter(task -> Objects.equals(task.getId(), taskId))
+                .findFirst()
+                .orElse(null);
+
+        if(foundTask!=null){
+            taskMapper.updateTask(foundTask, updatedTaskDTO);
+            return taskMapper.toTaskDTO(foundTask);
+        }
+        else{
+            throw new RuntimeException("Task with Id : " + taskId + "Not Found");
+        }
+    }
+
+    @Override
+    public void deleteTaskById(Long taskId) {
+       Task foundTask =  taskList.stream()
+                .filter(task -> Objects.equals(task.getId(), taskId) && task.isActive())
+                .findFirst()
+                .orElse(null);
+
+        if(foundTask!=null){
+            foundTask.setActive(false);
+        }
+        else{
+            throw new RuntimeException("Task With Id : " + taskId + "Not Found");
+        }
+    }
+
+
 }

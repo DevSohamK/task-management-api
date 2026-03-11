@@ -6,6 +6,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+
 @Component
 public class TaskMapper {
     public Task toTask(TaskDTO newTask){
@@ -38,5 +40,40 @@ public class TaskMapper {
         taskResponse.setUpdatedBy(taskEnt.getUpdatedBy());
         taskResponse.setDueDate(taskEnt.getDueDate());
         return taskResponse;
+    }
+
+    public Task updateTask(Task existingTask, TaskDTO updatedTaskDTO){
+        if (!Objects.equals(updatedTaskDTO.getTitle(), existingTask.getTitle())) {
+            existingTask.setTitle(updatedTaskDTO.getTitle());
+        }
+        if (!Objects.equals(updatedTaskDTO.getDescription(), existingTask.getDescription())) {
+            existingTask.setDescription(updatedTaskDTO.getDescription());
+        }
+        if (!Objects.equals(updatedTaskDTO.isActive(), existingTask.isActive())) {
+            existingTask.setActive(updatedTaskDTO.isActive());
+        }
+        if (!Objects.equals(updatedTaskDTO.getStatus(), existingTask.getStatus())) {
+            existingTask.setStatus(updatedTaskDTO.getStatus());
+        }
+        if (!Objects.equals(updatedTaskDTO.getPriority(), existingTask.getPriority())) {
+            existingTask.setPriority(updatedTaskDTO.getPriority());
+        }
+        if (!Objects.equals(updatedTaskDTO.getCreatedAt(), existingTask.getCreatedAt())) {
+            existingTask.setCreatedAt(updatedTaskDTO.getCreatedAt());
+        }
+        if (!Objects.equals(updatedTaskDTO.getCreatedBy(), existingTask.getCreatedBy())) {
+            existingTask.setCreatedBy(updatedTaskDTO.getCreatedBy());
+        }
+        if (!Objects.equals(updatedTaskDTO.getUpdatedAt(), existingTask.getUpdatedAt())) {
+            existingTask.setUpdatedAt(updatedTaskDTO.getUpdatedAt());
+        }
+        if (!Objects.equals(updatedTaskDTO.getUpdatedBy(), existingTask.getUpdatedBy())) {
+            existingTask.setUpdatedBy(updatedTaskDTO.getUpdatedBy());
+        }
+        if (!Objects.equals(updatedTaskDTO.getDueDate(), existingTask.getDueDate())) {
+            existingTask.setDueDate(updatedTaskDTO.getDueDate());
+        }
+
+        return existingTask;
     }
 }
